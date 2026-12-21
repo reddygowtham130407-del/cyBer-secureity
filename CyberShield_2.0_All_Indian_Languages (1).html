@@ -1,0 +1,981 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CyberShield 2.0 | Digital Safety</title>
+
+<style>
+:root{
+ --bg:#f3f6fc;
+ --card:#ffffff;
+ --text:#17243b;
+ --muted:#64748b;
+ --primary:#2563eb;
+ --border:#e2e8f0;
+ --green:#16a34a;
+ --red:#dc2626;
+ --nav:#101c35;
+}
+body.dark{
+ --bg:#101827;
+ --card:#1e293b;
+ --text:#f1f5f9;
+ --muted:#b5c0d0;
+ --border:#34445a;
+ --nav:#080e1b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+ font-family:Arial,sans-serif;
+ background:var(--bg);
+ color:var(--text);
+ transition:.25s;
+ line-height:1.6;
+}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+header{
+ background:var(--nav);color:white;
+ padding:15px 5%;
+ display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+ flex-wrap:wrap;position:sticky;top:0;z-index:10;
+}
+.logo{font-size:24px;font-weight:bold}
+.logo span{color:#55b5ff}
+nav{display:flex;gap:15px;flex-wrap:wrap}
+nav a{color:#e5edff;text-decoration:none;font-size:14px}
+nav a:hover{color:#60a5fa}
+.header-actions{display:flex;gap:8px;align-items:center}
+select{
+ padding:9px;border-radius:7px;border:1px solid var(--border);
+ background:var(--card);color:var(--text);
+}
+.small-btn{padding:9px 12px;border-radius:7px}
+.hero{
+ padding:55px 7%;
+ background:linear-gradient(120deg,#102e69,#126cc6);
+ color:white;
+}
+.hero h1{font-size:clamp(30px,5vw,46px);max-width:700px}
+.hero p{font-size:17px;margin:15px 0;max-width:650px}
+.btn{
+ padding:12px 18px;border-radius:8px;
+ background:var(--primary);color:white;font-weight:bold;
+}
+.btn:hover{opacity:.85}
+.btn-white{background:white;color:#174da0}
+.container{width:92%;max-width:1250px;margin:35px auto}
+.section-head{margin-bottom:22px}
+.section-head h2{font-size:26px}
+.section-head p{color:var(--muted)}
+.grid{
+ display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:18px;
+}
+.card{
+ background:var(--card);padding:22px;
+ border:1px solid var(--border);border-radius:13px;
+ box-shadow:0 4px 15px #00000008;
+}
+.card h3{margin:8px 0}
+.card p{color:var(--muted);font-size:14px}
+.icon{font-size:35px}
+.stat{font-size:30px;font-weight:bold;color:var(--primary)}
+.label{font-size:13px;color:var(--muted)}
+input,textarea{
+ width:100%;padding:13px;border:1px solid var(--border);
+ background:var(--bg);color:var(--text);
+ border-radius:8px;margin:8px 0 14px;
+}
+textarea{resize:vertical}
+button:disabled{opacity:.5;cursor:not-allowed}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
+.tabs button{background:var(--border);color:var(--text);padding:10px;border-radius:7px}
+.result{
+ padding:18px;border-radius:10px;margin-top:15px;
+ background:var(--bg);border:1px solid var(--border);
+}
+.riskbar{height:13px;background:var(--border);border-radius:20px;overflow:hidden;margin:10px 0}
+.riskfill{height:100%;width:0;background:var(--red);transition:.4s}
+.lesson{margin-top:15px}
+.lesson button{width:100%;text-align:left;background:var(--bg);color:var(--text);padding:13px;margin:5px 0;border-radius:7px}
+.lesson-content{display:none;padding:15px;background:var(--bg);border-radius:8px}
+.lesson-content.show{display:block}
+.progress{height:10px;background:var(--border);border-radius:20px;overflow:hidden;margin:12px 0}
+.progress div{height:100%;background:var(--green);width:0}
+.quiz-option{
+ display:block;width:100%;padding:13px;text-align:left;
+ background:var(--bg);color:var(--text);
+ border:1px solid var(--border);border-radius:8px;
+ margin:9px 0;
+}
+.quiz-option:hover{border-color:var(--primary)}
+.feedback{margin:15px 0;font-weight:bold}
+.sim-msg{
+ background:var(--bg);padding:16px;border-radius:10px;
+ border:1px solid var(--border);margin:12px 0;
+}
+.tag{display:inline-block;background:#dbeafe;color:#1d4ed8;padding:4px 9px;border-radius:20px;font-size:12px}
+.alert{padding:17px;border-radius:9px;background:#fff0e8;color:#8a3910;margin:15px 0}
+.dark .alert{background:#542e1e;color:#ffd5ba}
+.safe{padding:17px;border-radius:9px;background:#dcfce7;color:#14532d;margin:15px 0}
+footer{text-align:center;padding:30px;background:var(--nav);color:white;margin-top:50px}
+footer p{font-size:13px;color:#b7c5dc}
+hr{border:0;border-top:1px solid var(--border);margin:15px 0}
+.large-text{font-size:20px}
+.emergency-number{font-size:35px;color:var(--red);font-weight:bold}
+.hidden{display:none!important}
+@media(max-width:750px){
+ header{justify-content:center}
+ nav{justify-content:center}
+ .hero{padding:40px 5%}
+ .container{width:94%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">🛡 Cyber<span>Shield</span></div>
+
+ <nav>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#analyser">Scanner</a>
+  <a href="#learning">Learn</a>
+  <a href="#simulation">Simulation</a>
+  <a href="#quiz">Quiz</a>
+  <a href="#help">Help</a>
+ </nav>
+
+ <div class="header-actions">
+  <select id="language" onchange="changeLanguage()">
+   <option value="en">English</option>
+   <option value="as">অসমীয়া (Assamese)</option>
+   <option value="bn">বাংলা (Bengali)</option>
+   <option value="brx">बड़ो (Bodo)</option>
+   <option value="doi">डोगरी (Dogri)</option>
+   <option value="gu">ગુજરાતી (Gujarati)</option>
+   <option value="hi">हिन्दी (Hindi)</option>
+   <option value="kn">ಕನ್ನಡ (Kannada)</option>
+   <option value="ks">कॉशुर / کٲشُر (Kashmiri)</option>
+   <option value="kok">कोंकणी (Konkani)</option>
+   <option value="mai">मैथिली (Maithili)</option>
+   <option value="ml">മലയാളം (Malayalam)</option>
+   <option value="mni">মেইতেই / মণিপুরী (Manipuri)</option>
+   <option value="mr">मराठी (Marathi)</option>
+   <option value="ne">नेपाली (Nepali)</option>
+   <option value="or">ଓଡ଼ିଆ (Odia)</option>
+   <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+   <option value="sa">संस्कृतम् (Sanskrit)</option>
+   <option value="sat">ᱥᱟᱱᱛᱟᱲᱤ (Santali)</option>
+   <option value="sd">سنڌي (Sindhi)</option>
+   <option value="ta">தமிழ் (Tamil)</option>
+   <option value="te">తెలుగు (Telugu)</option>
+   <option value="ur">اردو (Urdu)</option>
+   </select>
+  <button class="small-btn" onclick="toggleDark()">🌙</button>
+  <button class="small-btn" onclick="toggleLarge()">A+</button>
+ </div>
+</header>
+
+<section class="hero">
+ <span class="tag">DIGITAL INDIA • CYBER AWARENESS</span>
+ <h1 id="heroTitle">Stay Smart. Stay Safe. Stay Protected.</h1>
+ <p id="heroDesc">
+  A simple digital safety platform for everyone.
+  Learn to identify scams, protect your money and use technology safely.
+ </p>
+ <button class="btn btn-white" onclick="go('analyser')">Explore Security Tools →</button>
+ <button class="btn" onclick="startVoice()">🎙 Voice Navigation</button>
+</section>
+
+<!-- DASHBOARD -->
+<section class="container" id="dashboard">
+ <div class="section-head">
+  <h2>📊 Awareness Dashboard</h2>
+  <p>Your personal cyber learning overview</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="icon">📚</div>
+   <div class="stat" id="lessonsCount">0</div>
+   <div class="label">Lessons completed</div>
+  </div>
+  <div class="card">
+   <div class="icon">🧠</div>
+   <div class="stat" id="quizCount">0</div>
+   <div class="label">Quiz attempts</div>
+  </div>
+  <div class="card">
+   <div class="icon">🔍</div>
+   <div class="stat" id="scanCount">0</div>
+   <div class="label">Messages analysed</div>
+  </div>
+  <div class="card">
+   <div class="icon">🏆</div>
+   <div class="stat" id="bestScore">0%</div>
+   <div class="label">Best quiz score</div>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:20px">
+  <h3>🎯 Your Learning Progress</h3>
+  <div class="progress"><div id="mainProgress"></div></div>
+  <p id="progressText">0% learning progress completed</p>
+  <button class="btn" onclick="resetProgress()">Reset Progress</button>
+ </div>
+</section>
+
+<!-- SCANNER -->
+<section class="container" id="analyser">
+ <div class="section-head">
+  <h2>🔍 Smart Scam Analyser</h2>
+  <p>Check suspicious SMS messages and website addresses.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <h3>📩 SMS / Message Analysis</h3>
+   <p>Paste a suspicious message below.</p>
+   <textarea id="sms" rows="5" placeholder="Example: Your bank account will be blocked. Verify your KYC immediately..."></textarea>
+   <button class="btn" onclick="analyseSMS()">Analyse Message</button>
+  </div>
+
+  <div class="card">
+   <h3>🌐 Website URL Analysis</h3>
+   <p>Enter a website address to check for suspicious patterns.</p>
+   <input id="urlInput" placeholder="https://example.com">
+   <button class="btn" onclick="analyseURL()">Check Website</button>
+   <p style="margin-top:12px">Note: This is a basic educational checker, not a reputation database.</p>
+  </div>
+ </div>
+
+ <div class="card" style="margin-top:18px">
+  <h3>📋 Analysis Report</h3>
+  <div id="analysisResult" class="result">
+   Your analysis will appear here.
+  </div>
+ </div>
+</section>
+
+<!-- LEARNING -->
+<section class="container" id="learning">
+ <div class="section-head">
+  <h2>📖 Digital Learning Centre</h2>
+  <p>Understand cyber safety through simple lessons.</p>
+ </div>
+
+ <div class="grid">
+
+  <div class="card lesson">
+   <div class="icon">🔐</div>
+   <h3>Password Protection</h3>
+   <p>Learn how to keep your accounts secure.</p>
+   <button class="btn" onclick="lesson('password',this)">Start Learning</button>
+   <div class="lesson-content" id="password">
+    <h4>Important Safety Rules</h4>
+    <ul>
+     <li>Create a unique password for each important account.</li>
+     <li>Never share your password or OTP.</li>
+     <li>Enable two-factor authentication where available.</li>
+     <li>Do not use easily guessed passwords.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="card lesson">
+   <div class="icon">💳</div>
+   <h3>UPI & Banking Safety</h3>
+   <p>Protect your money while making digital payments.</p>
+   <button class="btn" onclick="lesson('banking',this)">Start Learning</button>
+   <div class="lesson-content" id="banking">
+    <h4>Important Safety Rules</h4>
+    <ul>
+     <li>Never share your UPI PIN.</li>
+     <li>Entering a PIN authorises a payment; it is not needed to receive money.</li>
+     <li>Verify the receiver's name.</li>
+     <li>Do not approve unknown payment requests.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="card lesson">
+   <div class="icon">📲</div>
+   <h3>Mobile App Safety</h3>
+   <p>Understand safe application installation.</p>
+   <button class="btn" onclick="lesson('apps',this)">Start Learning</button>
+   <div class="lesson-content" id="apps">
+    <h4>Important Safety Rules</h4>
+    <ul>
+     <li>Install applications from official stores.</li>
+     <li>Review app permissions.</li>
+     <li>Update your phone regularly.</li>
+     <li>Remove applications you do not trust.</li>
+    </ul>
+   </div>
+  </div>
+
+  <div class="card lesson">
+   <div class="icon">📞</div>
+   <h3>Phone Call Scams</h3>
+   <p>Identify fake officers and fraudulent calls.</p>
+   <button class="btn" onclick="lesson('calls',this)">Start Learning</button>
+   <div class="lesson-content" id="calls">
+    <h4>Important Safety Rules</h4>
+    <ul>
+     <li>Do not trust unknown callers claiming to be bank officials.</li>
+     <li>Never share OTPs or PINs.</li>
+     <li>Do not install remote-access apps on their instructions.</li>
+     <li>Verify using the official organisation's contact details.</li>
+    </ul>
+   </div>
+  </div>
+
+ </div>
+</section>
+
+<!-- VOICE -->
+<section class="container">
+ <div class="section-head">
+  <h2>🎙 Voice Learning Assistant</h2>
+  <p>Listen to simple safety instructions in any of the 22 scheduled Indian languages.</p>
+ </div>
+ <div class="card">
+  <h3>Listen to Cyber Safety Tips</h3>
+  <p id="voiceContent">Never share your OTP or banking PIN with anyone.</p>
+  <br>
+  <button class="btn" onclick="speakText()">🔊 Read Aloud</button>
+  <button class="btn" onclick="stopSpeech()">⏹ Stop</button>
+  <hr>
+  <h3>Voice Navigation</h3>
+  <p>Click the microphone and say: "Open scanner", "Open quiz", "Open help" or "Open learning".</p>
+  <button class="btn" onclick="startVoice()">🎤 Start Voice Command</button>
+  <p id="voiceStatus" style="margin-top:10px"></p>
+ </div>
+</section>
+
+<!-- SIMULATION -->
+<section class="container" id="simulation">
+ <div class="section-head">
+  <h2>🎮 Real-Life Scam Simulation</h2>
+  <p>Practise identifying suspicious situations safely.</p>
+ </div>
+
+ <div class="card">
+  <span class="tag">INTERACTIVE TRAINING</span>
+  <h3 id="simTitle" style="margin-top:12px">Scenario 1: Suspicious Bank Message</h3>
+  <div class="sim-msg" id="simMessage">
+   "Your bank account will be blocked today. Share your OTP immediately to keep it active."
+  </div>
+  <h3>What should you do?</h3>
+  <div id="simOptions"></div>
+  <div id="simFeedback" class="feedback"></div>
+  <button class="btn" onclick="nextSimulation()" id="simNext" style="display:none">Next Scenario →</button>
+ </div>
+</section>
+
+<!-- QUIZ -->
+<section class="container" id="quiz">
+ <div class="section-head">
+  <h2>🧠 Cyber Security Challenge</h2>
+  <p>Test your digital awareness.</p>
+ </div>
+
+ <div class="card">
+  <span class="tag">KNOWLEDGE TEST</span>
+  <h3 id="question" style="margin-top:15px">Question 1</h3>
+  <div id="options"></div>
+  <div id="quizFeedback" class="feedback"></div>
+  <button class="btn" id="nextQuiz" onclick="nextQuestion()" style="display:none">Next Question →</button>
+  <div id="quizResult"></div>
+ </div>
+</section>
+
+<!-- HELP -->
+<section class="container" id="help">
+ <div class="section-head">
+  <h2>🆘 Emergency Cyber Support</h2>
+  <p>Know where to report online fraud in India.</p>
+ </div>
+
+ <div class="grid">
+  <div class="card">
+   <div class="icon">📞</div>
+   <h3>Cybercrime Helpline</h3>
+   <div class="emergency-number">1930</div>
+   <p>Call as soon as possible if you experience financial cyber fraud.</p>
+   <a href="tel:1930"><button class="btn">Call 1930</button></a>
+  </div>
+
+  <div class="card">
+   <div class="icon">🌐</div>
+   <h3>Online Complaint</h3>
+   <p>Use the official Government of India cybercrime reporting portal.</p>
+   <a href="https://cybercrime.gov.in/" target="_blank" rel="noopener">
+    <button class="btn">Open Portal</button>
+   </a>
+  </div>
+
+  <div class="card">
+   <div class="icon">🏦</div>
+   <h3>Contact Your Bank</h3>
+   <p>Immediately contact your bank using its official app or website if a transaction is unauthorised.</p>
+  </div>
+ </div>
+
+ <div class="alert">
+  <b>⚠ Important:</b>
+  Never share your OTP, PIN, password or full banking details with anyone claiming to help you.
+  Save transaction IDs and relevant messages as evidence.
+ </div>
+</section>
+
+<footer>
+ <h2>🛡 CyberShield 2.0</h2>
+ <p>Digital Awareness • Cyber Safety • Digital Literacy</p>
+ <p>Empowering every citizen with safe digital knowledge.</p>
+ <p>Final Year Project Prototype | 2026</p>
+</footer>
+
+<script>
+
+// ================== LOCAL DATA ==================
+
+const defaults={
+ lessons:[],
+ quizAttempts:0,
+ scans:0,
+ best:0
+};
+
+let data;
+try{
+ data=JSON.parse(localStorage.getItem("cyberShieldData"))||{...defaults};
+}catch(e){
+ data={...defaults};
+}
+
+function save(){
+ localStorage.setItem("cyberShieldData",JSON.stringify(data));
+ updateDashboard();
+}
+
+function updateDashboard(){
+ document.getElementById("lessonsCount").textContent=data.lessons.length;
+ document.getElementById("quizCount").textContent=data.quizAttempts;
+ document.getElementById("scanCount").textContent=data.scans;
+ document.getElementById("bestScore").textContent=data.best+"%";
+
+ let progress=Math.round(data.lessons.length/4*100);
+ document.getElementById("mainProgress").style.width=progress+"%";
+ document.getElementById("progressText").textContent=
+ progress+"% learning progress completed";
+}
+
+function resetProgress(){
+ if(confirm("Reset all saved learning progress?")){
+  data={...defaults,lessons:[]};
+  save();
+ }
+}
+
+updateDashboard();
+
+// ================== NAVIGATION ==================
+
+function go(id){
+ document.getElementById(id).scrollIntoView({behavior:"smooth"});
+}
+
+// ================== DARK MODE ==================
+
+function toggleDark(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("cyberDark",
+ document.body.classList.contains("dark"));
+}
+
+if(localStorage.getItem("cyberDark")==="true"){
+ document.body.classList.add("dark");
+}
+
+function toggleLarge(){
+ document.body.classList.toggle("large-text");
+}
+
+// ================== LANGUAGE ==================
+
+const translations={
+ en:{title:"Stay Smart. Stay Safe. Stay Protected.",desc:"A simple digital safety platform for everyone. Learn to identify scams, protect your money and use technology safely.",voice:"Never share your OTP or banking PIN with anyone."},
+ te:{title:"తెలివిగా ఉండండి. సురక్షితంగా ఉండండి.",desc:"ప్రతి ఒక్కరికీ డిజిటల్ భద్రత. ఆన్‌లైన్ మోసాలను గుర్తించడం మరియు మీ డబ్బును కాపాడుకోవడం నేర్చుకోండి.",voice:"మీ OTP లేదా బ్యాంకింగ్ PIN ఎవరికీ చెప్పకండి."},
+ hi:{title:"सतर्क रहें। सुरक्षित रहें।",desc:"सभी के लिए डिजिटल सुरक्षा। ऑनलाइन धोखाधड़ी पहचानना और अपने पैसे की सुरक्षा करना सीखें।",voice:"अपना OTP या बैंकिंग PIN किसी को न बताएं।"},
+ ta:{title:"விழிப்புடன் இருங்கள். பாதுகாப்பாக இருங்கள்.",desc:"அனைவருக்கும் டிஜிட்டல் பாதுகாப்பு. இணைய மோசடிகளை அடையாளம் காணவும் உங்கள் பணத்தைப் பாதுகாக்கவும் கற்றுக்கொள்ளுங்கள்.",voice:"உங்கள் OTP அல்லது வங்கி PIN எண்ணை யாரிடமும் பகிர வேண்டாம்."}
+};
+
+const voiceTips={
+ en:"Never share your OTP or banking PIN with anyone.",
+ as:"আপোনাৰ OTP বা বেংকৰ PIN কাকো নিদিব।",
+ bn:"আপনার OTP বা ব্যাঙ্কের PIN কারও সঙ্গে শেয়ার করবেন না।",
+ brx:"नोंथांनि OTP एबा बैंकनि PIN खालामनो होनाय जायगा जायगायाव होनाय नङा।",
+ doi:"अपना OTP जां बैंक PIN कुसै कन्नै बी साझा नेईं करो।",
+ gu:"તમારો OTP અથવા બેંક PIN કોઈની સાથે શેર કરશો નહીં.",
+ hi:"अपना OTP या बैंकिंग PIN किसी के साथ साझा न करें।",
+ kn:"ನಿಮ್ಮ OTP ಅಥವಾ ಬ್ಯಾಂಕ್ PIN ಅನ್ನು ಯಾರೊಂದಿಗೂ ಹಂಚಿಕೊಳ್ಳಬೇಡಿ.",
+ ks:"پنُن OTP یا بینٛک PIN کَہینٛس سٟتۍ شیٚیر مَتھ کٔریو۔",
+ kok:"तुमचो OTP वा बँकेचो PIN कोणाकूय सांगू नाकात.",
+ mai:"अपन OTP वा बैंक PIN केकरो संग साझा नहि करू।",
+ ml:"നിങ്ങളുടെ OTP അല്ലെങ്കിൽ ബാങ്ക് PIN ആരുമായും പങ്കിടരുത്.",
+ mni:"নহাক্কী OTP নত্রগা বেঙ্ক PIN অমত্তা অমুক্কা শরেক তৌগনু।",
+ mr:"तुमचा OTP किंवा बँकेचा PIN कोणासोबतही शेअर करू नका.",
+ ne:"आफ्नो OTP वा बैंक PIN कसैसँग पनि साझा नगर्नुहोस्।",
+ or:"ଆପଣଙ୍କର OTP କିମ୍ବା ବ୍ୟାଙ୍କ PIN କାହା ସହିତ ମଧ୍ୟ ସେୟାର କରନ୍ତୁ ନାହିଁ।",
+ pa:"ਆਪਣਾ OTP ਜਾਂ ਬੈਂਕ PIN ਕਿਸੇ ਨਾਲ ਵੀ ਸਾਂਝਾ ਨਾ ਕਰੋ।",
+ sa:"स्वकीयम् OTP अथवा बैंक्-पिन-सङ्ख्यां कस्यापि न ददातु।",
+ sat:"ᱟᱢᱟᱜ OTP ᱟᱨ ᱵᱮᱝᱠ PIN ᱚᱠᱚᱭ ᱥᱟᱶ ᱟᱞᱚᱢ ᱵᱷᱟᱜᱟᱣᱟ।",
+ sd:"پنھنجو OTP يا بئنڪ PIN ڪنھن سان بہ ونڊيو نہ.",
+ ta:"உங்கள் OTP அல்லது வங்கி PIN எண்ணை யாரிடமும் பகிர வேண்டாம்.",
+ te:"మీ OTP లేదా బ్యాంకింగ్ PIN ఎవరికీ చెప్పకండి.",
+ ur:"اپنا OTP یا بینک PIN کسی کے ساتھ شیئر نہ کریں۔"
+};
+
+const speechLocales={
+ en:"en-IN",as:"as-IN",bn:"bn-IN",brx:"brx-IN",doi:"doi-IN",
+ gu:"gu-IN",hi:"hi-IN",kn:"kn-IN",ks:"ks-IN",kok:"kok-IN",
+ mai:"mai-IN",ml:"ml-IN",mni:"mni-IN",mr:"mr-IN",ne:"ne-IN",
+ or:"or-IN",pa:"pa-IN",sa:"sa-IN",sat:"sat-IN",sd:"sd-IN",
+ ta:"ta-IN",te:"te-IN",ur:"ur-IN"
+};
+
+function changeLanguage(){
+ let lang=document.getElementById("language").value;
+ let t=translations[lang]||translations.en;
+ document.getElementById("heroTitle").textContent=t.title;
+ document.getElementById("heroDesc").textContent=t.desc;
+ document.getElementById("voiceContent").textContent=voiceTips[lang]||voiceTips.en;
+ document.getElementById("voiceContent").dataset.lang=lang;
+}
+
+function speakText(){
+ if(!("speechSynthesis" in window)){
+  alert("Text-to-speech is not supported in this browser.");
+  return;
+ }
+ stopSpeech();
+ let text=document.getElementById("voiceContent").textContent;
+ let lang=document.getElementById("language").value;
+ let utterance=new SpeechSynthesisUtterance(text);
+ utterance.lang=speechLocales[lang]||"en-IN";
+ utterance.rate=.85;
+ utterance.onerror=()=>{
+  document.getElementById("voiceStatus").textContent=
+   "A voice for this language may not be installed on your device. Try another browser or install a language voice.";
+ };
+ speechSynthesis.speak(utterance);
+}
+
+function stopSpeech(){
+ if("speechSynthesis" in window) speechSynthesis.cancel();
+}
+
+// ================== VOICE COMMAND ==================
+function startVoice(){
+ const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SpeechRecognition){
+  alert("Voice recognition is not supported. Try Google Chrome.");
+  return;
+ }
+ const lang=document.getElementById("language").value;
+ const recognition=new SpeechRecognition();
+ recognition.lang=speechLocales[lang]||"en-IN";
+ recognition.onstart=()=>{
+  document.getElementById("voiceStatus").textContent="🎙 Listening in "+document.getElementById("language").selectedOptions[0].text+"...";
+ };
+ recognition.onresult=(event)=>{
+  let command=event.results[0][0].transcript.toLowerCase();
+  document.getElementById("voiceStatus").textContent="You said: "+command;
+  if(command.includes("scanner"))go("analyser");
+  else if(command.includes("quiz"))go("quiz");
+  else if(command.includes("help"))go("help");
+  else if(command.includes("learning"))go("learning");
+  else if(command.includes("dashboard"))go("dashboard");
+  else if(command.includes("simulation"))go("simulation");
+  else speakText();
+ };
+ recognition.onerror=()=>{
+  document.getElementById("voiceStatus").textContent=
+   "Voice recognition may not be supported for this language by your browser. Try Chrome or select another language.";
+ };
+ recognition.start();
+}
+
+// ================== SMS ANALYSER ==================
+
+function analyseSMS(){
+  const msg = document.getElementById("sms").value.trim().toLowerCase();
+  const result = document.getElementById("analysisResult");
+
+  if(!msg){
+    result.innerHTML = "<div class='alert'>Please enter an SMS message.</div>";
+    return;
+  }
+
+  data.scans++;
+  save();
+
+  let risk = 0;
+  const reasons = [];
+
+  // Suspicious payment and social-engineering indicators
+  const rules = [
+    {pattern:/share.{0,25}(otp|pin)|(?:otp|pin).{0,25}share|send.{0,20}otp/,points:40,reason:"Requests you to share an OTP or PIN"},
+    {pattern:/upi pin|atm pin|bank password|card cvv|internet banking password/,points:40,reason:"Requests confidential banking or card details"},
+    {pattern:/collect request|approve.{0,25}payment|payment request|request.{0,20}upi pin/,points:30,reason:"Asks you to approve or collect a payment"},
+    {pattern:/won.{0,40}(prize|reward)|lottery|lucky winner|claim.{0,20}(prize|reward)/,points:25,reason:"Makes an unexpected prize or lottery claim"},
+    {pattern:/account.{0,30}(blocked|suspended|deactivated)|kyc.{0,30}(expired|update|verify)/,points:25,reason:"Uses an account-blocking or KYC threat"},
+    {pattern:/click here|verify now|urgent|immediately|within \d+ hours|act now/,points:15,reason:"Uses urgency or pressures you to act quickly"},
+    {pattern:/processing fee|registration fee|claim fee|release fee|pay.{0,20}to receive/,points:30,reason:"Requests a fee to receive money or a benefit"},
+    {pattern:/remote access|screen sharing|install.{0,25}(app|application)/,points:30,reason:"May be asking for unsafe device access or software installation"},
+    {pattern:/refund.{0,30}(link|click|upi|pin)|receive.{0,20}refund.{0,20}(pin|otp)/,points:30,reason:"Uses a refund message to prompt a risky action"},
+    {pattern:/http:\/\/|https:\/\/|bit\.ly|tinyurl|t\.co/,points:15,reason:"Contains a link that should be checked independently"}
+  ];
+
+  rules.forEach(rule=>{
+    if(rule.pattern.test(msg)){
+      risk += rule.points;
+      reasons.push(rule.reason);
+    }
+  });
+
+  risk = Math.min(risk,100);
+
+  const paymentWords = /upi|payment|paid|received|transaction|bank|debited|credited|refund|transfer|rs\.?|inr|₹/i.test(msg);
+  const asksForMoney = /send money|transfer money|pay now|pay.{0,20}(fee|charge)|deposit|upi pin|collect request|approve.{0,20}payment/i.test(msg);
+
+  let status, color, explanation;
+
+  if(risk >= 50){
+    status = "LIKELY FRAUDULENT";
+    color = "#dc2626";
+    explanation = "Several scam warning signs were detected. Do not click links, share credentials, approve requests or send money.";
+  }else if(risk >= 20){
+    status = "SUSPICIOUS MESSAGE";
+    color = "#d97706";
+    explanation = "This message contains warning signs. Verify it independently using your bank's official app, website or contact number.";
+  }else{
+    status = "NO OBVIOUS SCAM INDICATORS";
+    color = "#16a34a";
+    explanation = "No major warning patterns were detected. This does NOT prove that the message is genuine or safe.";
+  }
+
+  if(paymentWords && risk < 20){
+    explanation += " Payment-related text alone cannot confirm whether money was actually sent or received. Check your official bank or UPI app.";
+  }
+
+  if(asksForMoney && risk < 50){
+    explanation += " Do not make a payment until you have independently verified the request.";
+  }
+
+  result.innerHTML = `
+    <div class="result">
+      <h2 style="color:${color}">${status}</h2>
+      <h3 style="margin-top:12px">Risk Indicator Score: ${risk}/100</h3>
+      <div class="riskbar">
+        <div class="riskfill" style="width:${risk}%;background:${color}"></div>
+      </div>
+
+      <h3>Analysis Details</h3>
+      ${
+        reasons.length
+          ? reasons.map(r=>`<p>⚠️ ${r}</p>`).join("")
+          : "<p>No predefined suspicious patterns detected.</p>"
+      }
+
+      <div class="alert">
+        <b>System Explanation:</b>
+        <p>${explanation}</p>
+      </div>
+
+      <h3>Recommended Action</h3>
+      <p>1. Never share your OTP, UPI PIN, CVV or banking password.</p>
+      <p>2. Check transactions directly in your official banking or UPI app.</p>
+      <p>3. Do not trust SMS messages or payment screenshots as proof of payment.</p>
+      <p>4. Do not open unexpected links or approve unknown payment requests.</p>
+      <p>5. Contact your bank through its official contact details if a transaction is unauthorised.</p>
+
+      <p style="margin-top:12px;font-size:12px">
+        Educational rule-based detection only. This tool cannot verify the sender, transaction status or whether an SMS is genuinely fraudulent.
+      </p>
+    </div>
+  `;
+}
+
+// ================== URL CHECKER ==================
+
+function analyseURL(){
+ let value=document.getElementById("urlInput").value.trim();
+ let result=document.getElementById("analysisResult");
+
+ if(!value){
+  result.textContent="Enter a website address first.";
+  return;
+ }
+
+ data.scans++;
+ save();
+
+ let warnings=[];
+ let parsed;
+
+ try{
+  parsed=new URL(value);
+  if(!["http:","https:"].includes(parsed.protocol)){
+   warnings.push("Unexpected website protocol.");
+  }
+  if(parsed.protocol==="http:"){
+   warnings.push("Website does not use HTTPS.");
+  }
+  if(parsed.username||parsed.password){
+   warnings.push("URL contains embedded login credentials.");
+  }
+  if(parsed.hostname.startsWith("xn--")||
+     parsed.hostname.includes(".xn--")){
+   warnings.push("Internationalised domain name needs careful verification.");
+  }
+  if(parsed.hostname.split(".").length>4){
+   warnings.push("Unusually complex subdomain structure.");
+  }
+  if(parsed.hostname.includes("-")||
+     /\d{4,}/.test(parsed.hostname)){
+   warnings.push("Domain contains patterns worth checking.");
+  }
+  if(parsed.hostname.match(/bit\.ly|tinyurl|t\.co|shorturl/i)){
+   warnings.push("Shortened URL hides the destination.");
+  }
+ }catch(e){
+  warnings.push("Invalid or incomplete website address.");
+ }
+
+ result.innerHTML=`
+ <h3>Website Inspection</h3>
+ ${warnings.length?
+ warnings.map(w=>"<p>⚠️ "+w+"</p>").join(""):
+ "<p>No basic URL warning patterns were detected.</p>"}
+ <div class="alert">
+ This is NOT a real-time website reputation or malware scanner.
+ HTTPS does not guarantee that a website is genuine.
+ Never enter sensitive information unless you independently verify the domain.
+ </div>
+ `;
+}
+
+// ================== LEARNING MODULE ==================
+
+function lesson(id,button){
+ let content=document.getElementById(id);
+ content.classList.toggle("show");
+
+ if(content.classList.contains("show")){
+  button.textContent="Close Lesson";
+
+  if(!data.lessons.includes(id)){
+   data.lessons.push(id);
+   save();
+  }
+ }else{
+  button.textContent="Start Learning";
+ }
+}
+
+// ================== SCAM SIMULATION ==================
+
+const simulations=[
+ {
+  title:"Scenario 1: Suspicious Bank Message",
+  message:"Your bank account will be blocked today. Share your OTP immediately to keep it active.",
+  options:[
+   "Share OTP immediately",
+   "Ignore and verify using official bank contact details",
+   "Send money to protect the account"
+  ],
+  answer:1,
+  explanation:"Correct! Never share OTPs. Verify the message independently."
+ },
+ {
+  title:"Scenario 2: Unknown UPI Request",
+  message:"A stranger sends a payment request and asks you to enter your UPI PIN to receive money.",
+  options:[
+   "Enter the PIN",
+   "Approve the request",
+   "Reject the request"
+  ],
+  answer:2,
+  explanation:"Correct! A UPI PIN authorises a payment. Never approve unknown requests."
+ },
+ {
+  title:"Scenario 3: Unexpected Lottery",
+  message:"Congratulations! You won a large prize. Pay a registration fee to claim it.",
+  options:[
+   "Pay the fee",
+   "Verify the claim and do not pay",
+   "Share your bank details"
+  ],
+  answer:1,
+  explanation:"Correct! Unexpected prizes with payment demands are a common scam warning sign."
+ }
+];
+
+let simIndex=0;
+
+function loadSimulation(){
+ let s=simulations[simIndex];
+ document.getElementById("simTitle").textContent=s.title;
+ document.getElementById("simMessage").textContent=s.message;
+ document.getElementById("simFeedback").textContent="";
+ document.getElementById("simNext").style.display="none";
+
+ document.getElementById("simOptions").innerHTML=
+ s.options.map((option,i)=>
+ `<button class="quiz-option" onclick="simAnswer(${i})">${option}</button>`
+ ).join("");
+}
+
+function simAnswer(index){
+ let s=simulations[simIndex];
+
+ document.querySelectorAll("#simOptions button").forEach(b=>b.disabled=true);
+
+ let feedback=document.getElementById("simFeedback");
+ feedback.textContent=
+ index===s.answer?"✅ "+s.explanation:
+ "❌ "+s.explanation;
+ feedback.style.color=index===s.answer?"#16a34a":"#dc2626";
+
+ document.getElementById("simNext").style.display="inline-block";
+ document.getElementById("simNext").textContent=
+ simIndex===simulations.length-1?"Restart Simulation":"Next Scenario →";
+}
+
+function nextSimulation(){
+ simIndex=(simIndex+1)%simulations.length;
+ loadSimulation();
+}
+
+loadSimulation();
+
+// ================== QUIZ ==================
+
+const questions=[
+ {
+  q:"Should you share your OTP with a caller?",
+  options:["Yes","No"],
+  a:1
+ },
+ {
+  q:"What should you do with unknown links?",
+  options:["Click immediately","Verify before opening"],
+  a:1
+ },
+ {
+  q:"What is India's cybercrime helpline number?",
+  options:["1930","1234","101"],
+  a:0
+ },
+ {
+  q:"Does receiving money through UPI require your PIN?",
+  options:["Yes","No"],
+  a:1
+ },
+ {
+  q:"Where should you install mobile apps from?",
+  options:["Unknown websites","Official app stores"],
+  a:1
+ }
+];
+
+let qIndex=0;
+let score=0;
+let answered=false;
+
+function loadQuestion(){
+ let q=questions[qIndex];
+ answered=false;
+
+ document.getElementById("question").textContent=
+ "Question "+(qIndex+1)+" of "+questions.length+": "+q.q;
+
+ document.getElementById("options").innerHTML=
+ q.options.map((option,i)=>
+ `<button class="quiz-option" onclick="checkAnswer(${i})">${option}</button>`
+ ).join("");
+
+ document.getElementById("quizFeedback").textContent="";
+ document.getElementById("nextQuiz").style.display="none";
+ document.getElementById("quizResult").textContent="";
+}
+
+function checkAnswer(index){
+ if(answered)return;
+ answered=true;
+
+ let correct=questions[qIndex].a===index;
+ if(correct)score++;
+
+ document.querySelectorAll("#options button").forEach(b=>b.disabled=true);
+
+ document.getElementById("quizFeedback").textContent=
+ correct?"✅ Correct answer!":"❌ Incorrect. Review the safety lessons.";
+ document.getElementById("quizFeedback").style.color=
+ correct?"#16a34a":"#dc2626";
+
+ document.getElementById("nextQuiz").style.display="inline-block";
+}
+
+function nextQuestion(){
+ qIndex++;
+
+ if(qIndex<questions.length){
+  loadQuestion();
+ }else{
+  let percent=Math.round(score/questions.length*100);
+
+  data.quizAttempts++;
+  data.best=Math.max(data.best,percent);
+  save();
+
+  document.getElementById("question").textContent="🎉 Quiz Completed!";
+  document.getElementById("options").innerHTML="";
+  document.getElementById("quizFeedback").textContent=
+  "Your score: "+score+"/"+questions.length;
+
+  document.getElementById("nextQuiz").style.display="none";
+  document.getElementById("quizResult").innerHTML=`
+   <div class="safe">
+    <h3>${percent}% Achievement</h3>
+    <p>${percent>=80?"Excellent cyber awareness!":
+    percent>=60?"Good work! Keep learning.":
+    "Keep practising your cyber safety skills."}</p>
+    <button class="btn" onclick="restartQuiz()">Try Again</button>
+   </div>
+  `;
+ }
+}
+
+function restartQuiz(){
+ qIndex=0;
+ score=0;
+ loadQuestion();
+}
+
+loadQuestion();
+
+// ================== START ==================
+
+</script>
+
+</body>
+</html>
+in the voice learning assistant add all the indian languages
